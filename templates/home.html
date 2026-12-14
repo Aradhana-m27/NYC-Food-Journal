@@ -2,4 +2,15 @@
 
 {% block content %}
 <h1>Hello {{ name }}</h1>
+
+<form action="add" method="post">
+    {% csrf_token %}
+    <label for="num1">Enter 1st number:</label>
+    <input id="num1" type="text" name="num1" required>
+
+    <label for="num2">Enter 2nd number:</label>
+    <input id="num2" type="text" name="num2" required>
+
+    <input type="submit" value="Add Numbers">
+</form>
 {% endblock %}
