@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NY Bites &amp; Markets — Food Stores in New York</title>
+  <link rel="stylesheet" href="{% static 'css/nyfood.css' %}" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">NY Bites<span>.</span></a>
+      <nav class="nav-links">
+        <a href="#stores">Food Stores</a>
+        <a href="#stores" class="btn-nav">Browse NY</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="background-image: linear-gradient(rgba(27, 25, 23, 0.48), rgba(27, 25, 23, 0.68)), url('{% static 'images/ny-hero.jpg' %}');">
+    <div class="container hero-content">
+      <span class="hero-tag">NYC Food Edit</span>
+      <h1>Iconic Food Stores Across New York</h1>
+      <p>Delis, bakeries, and food halls worth visiting across the five boroughs.</p>
+      <a href="#stores" class="btn-primary">Explore Stores</a>
+    </div>
+  </section>
+
+  <main id="stores" class="container section">
+    <div class="section-header">
+      <h2>Spotlight NY Food Stores</h2>
+      <span class="section-sub">Curated bites &amp; everyday picks</span>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <img src="{% static 'images/katz-deli.jpg' %}" alt="Lower East Side Deli" class="card-img" />
+        <div class="card-body">
+          <span class="card-badge">Lower East Side</span>
+          <h3>Katz-Style Deli Counter</h3>
+          <p class="card-desc">Classic pastrami on rye, pickles, and old-school New York counter service.</p>
+          <div class="card-footer">
+            <div class="price-box">
+              <span class="price-label">Pastrami Sandwich</span>
+              <span class="price">$24.00</span>
+            </div>
+            <a href="#" class="btn-sm">Details</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="{% static 'images/levain-bakery.jpg' %}" alt="Upper West Side Bakery" class="card-img" />
+        <div class="card-body">
+          <span class="card-badge card-badge--lilac">Upper West Side</span>
+          <h3>Warm Cookie &amp; Pastry Bakery</h3>
+          <p class="card-desc">Thick walnut chocolate chip cookies, sourdough loaves, and morning espresso.</p>
+          <div class="card-footer">
+            <div class="price-box">
+              <span class="price-label">Cookie Box (4 pcs)</span>
+              <span class="price">$14.50</span>
+            </div>
+            <a href="#" class="btn-sm">Details</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="{% static 'images/chelsea-market.jpg' %}" alt="Chelsea Food Market" class="card-img" />
+        <div class="card-body">
+          <span class="card-badge">Chelsea</span>
+          <h3>Chelsea Food Hall &amp; Market</h3>
+          <p class="card-desc">Fresh seafood, artisanal cheese, specialty spices, and local street bites.</p>
+          <div class="card-footer">
+            <div class="price-box">
+              <span class="price-label">Market Tasting</span>
+              <span class="price">$18.00</span>
+            </div>
+            <a href="#" class="btn-sm">Details</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>NY Food Stores — Built with HTML &amp; CSS for Django.</p>
+    </div>
+  </footer>
+</body>
+</html>
