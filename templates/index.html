@@ -34,53 +34,23 @@
     </div>
 
     <div class="card-grid">
+      {% for store in stores %}
       <article class="card">
-        <img src="{% static 'images/katz-deli.jpg' %}" alt="Lower East Side Deli" class="card-img" />
+        <img src="{% static 'images/' %}{{ store.image }}" alt="{{ store.name }}" class="card-img" />
         <div class="card-body">
-          <span class="card-badge">Lower East Side</span>
-          <h3>Katz-Style Deli Counter</h3>
-          <p class="card-desc">Classic pastrami on rye, pickles, and old-school New York counter service.</p>
+          <span class="card-badge {% if store.featured %}card-badge--lilac{% endif %}">{{ store.neighborhood }}</span>
+          <h3>{{ store.name }}</h3>
+          <p class="card-desc">{{ store.description }}</p>
           <div class="card-footer">
             <div class="price-box">
-              <span class="price-label">Pastrami Sandwich</span>
-              <span class="price">$24.00</span>
+              <span class="price-label">Featured Pick</span>
+              <span class="price">${{ store.price }}</span>
             </div>
             <a href="#" class="btn-sm">Details</a>
           </div>
         </div>
       </article>
-
-      <article class="card">
-        <img src="{% static 'images/levain-bakery.jpg' %}" alt="Upper West Side Bakery" class="card-img" />
-        <div class="card-body">
-          <span class="card-badge card-badge--lilac">Upper West Side</span>
-          <h3>Warm Cookie &amp; Pastry Bakery</h3>
-          <p class="card-desc">Thick walnut chocolate chip cookies, sourdough loaves, and morning espresso.</p>
-          <div class="card-footer">
-            <div class="price-box">
-              <span class="price-label">Cookie Box (4 pcs)</span>
-              <span class="price">$14.50</span>
-            </div>
-            <a href="#" class="btn-sm">Details</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <img src="{% static 'images/chelsea-market.jpg' %}" alt="Chelsea Food Market" class="card-img" />
-        <div class="card-body">
-          <span class="card-badge">Chelsea</span>
-          <h3>Chelsea Food Hall &amp; Market</h3>
-          <p class="card-desc">Fresh seafood, artisanal cheese, specialty spices, and local street bites.</p>
-          <div class="card-footer">
-            <div class="price-box">
-              <span class="price-label">Market Tasting</span>
-              <span class="price">$18.00</span>
-            </div>
-            <a href="#" class="btn-sm">Details</a>
-          </div>
-        </div>
-      </article>
+      {% endfor %}
     </div>
   </main>
 
