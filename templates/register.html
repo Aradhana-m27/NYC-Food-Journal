@@ -217,6 +217,16 @@
         <p>Create an account to save your favorite NYC food spots.</p>
       </div>
 
+      {% if messages %}
+        <div style="margin-bottom: 16px;">
+          {% for message in messages %}
+            <p style="margin: 6px 0; padding: 10px 12px; border-radius: 10px; background: #ffe4e6; color: #be123c; font-size: 13px; font-weight: 700;">
+              {{ message }}
+            </p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
       <form action="register" method="post">
         {% csrf_token %}
 

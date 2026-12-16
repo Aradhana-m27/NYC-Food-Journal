@@ -8,18 +8,46 @@
   <link rel="stylesheet" href="{% static 'css/nyfood.css' %}" />
 </head>
 <body>
+  {% if messages %}
+    <div class="toast-stack" id="toastStack">
+      {% for message in messages %}
+        <div class="toast-popup {% if message.tags == 'success' %}toast-popup--success{% else %}toast-popup--info{% endif %}" role="alert">
+          <span class="toast-text">{{ message }}</span>
+          <button type="button" class="toast-close" onclick="this.parentElement.remove()" aria-label="Close">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+    <script>
+      setTimeout(() => {
+        const stack = document.getElementById('toastStack');
+        if (stack) {
+          stack.style.opacity = '0';
+          stack.style.transform = 'translateY(-10px)';
+          stack.style.transition = 'all 0.3s ease';
+          setTimeout(() => stack.remove(), 300);
+        }
+      }, 4000);
+    </script>
+  {% endif %}
+
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">NY Bites<span>.</span></a>
       <nav class="nav-links">
         <a href="#stores">Food Stores</a>
-        <a href="/accounts/register">Register</a>
+        {% if user.is_authenticated %}
+          <span class="user-greeting">Hello, {{ user.first_name|default:user.username }}</span>
+          <a href="/accounts/logout" class="btn-auth-out">Logout</a>
+        {% else %}
+          <a href="/accounts/register">Register</a>
+          <a href="/accounts/login" class="btn-auth-in">Login</a>
+        {% endif %}
         <a href="#stores" class="btn-nav">Browse NY</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero" style="background-image: linear-gradient(rgba(27, 25, 23, 0.48), rgba(27, 25, 23, 0.68)), url('{% static 'images/ny-hero.jpg' %}');">
+  <section class="hero" style="background-image: linear-gradient(rgba(27, 25, 23, 0.48), rgba(27, 25, 23, 0.68)), url('{% static 'images/nyc.jpg' %}');">
     <div class="container hero-content">
       <span class="hero-tag">NYC Food Edit</span>
       <h1>Iconic Food Stores Across New York</h1>
@@ -37,7 +65,12 @@
     <div class="card-grid">
       {% for store in stores %}
       <article class="card">
-        <img src="{% static 'images/' %}{{ store.image }}" alt="{{ store.name }}" class="card-img" />
+        <div class="card-media">
+          <img src="{% static 'images/' %}{{ store.image }}" alt="{{ store.name }}" class="card-img" />
+          {% if store.featured %}
+            <span class="must-try-badge">Must Try</span>
+          {% endif %}
+        </div>
         <div class="card-body">
           <span class="card-badge {% if store.featured %}card-badge--lilac{% endif %}">{{ store.neighborhood }}</span>
           <h3>{{ store.name }}</h3>
@@ -45,7 +78,7 @@
           <div class="card-footer">
             <div class="price-box">
               <span class="price-label">Featured Pick</span>
-              <span class="price">${{ store.price }}</span>
+              <span class="price">\${{ store.price }}</span>
             </div>
             <a href="#" class="btn-sm">Details</a>
           </div>

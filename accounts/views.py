@@ -1,3 +1,4 @@
+from django.contrib import auth, messages
 from django.contrib.auth.models import User
 from django.shortcuts import redirect, render
 
@@ -13,9 +14,11 @@ def register(request):
 
         if password1 == password2:
             if User.objects.filter(username=username).exists():
-                print('Username Taken')
+                messages.info(request, 'Username Taken')
+                return redirect('register')
             elif User.objects.filter(email=email).exists():
-                print('Email Taken')
+                messages.info(request, 'Email Taken')
+                return redirect('register')
             else:
                 user = User.objects.create_user(
                     username=username,
@@ -25,10 +28,35 @@ def register(request):
                     last_name=last_name,
                 )
                 user.save()
-                print('user created')
+                messages.success(request, 'Account created! Please log in.')
+                return redirect('login')
         else:
-            print('password not matching')
-
-        return redirect('/')
+            messages.info(request, 'Passwords do not match')
+            return redirect('register')
 
     return render(request, 'register.html')
+
+
+def login(request):
+    if request.method == 'POST':
+        username = request.POST['username']
+        password = request.POST['password']
+
+        user = auth.authenticate(username=username, password=password)
+
+        if user is not None:
+            auth.login(request, user)
+            display_name = user.first_name or user.username
+            messages.success(request, f'Logged in successfully! Welcome back, {display_name}.')
+            return redirect('/')
+        else:
+            messages.info(request, 'Invalid username or password')
+            return redirect('login')
+
+    return render(request, 'login.html')
+
+
+def logout(request):
+    auth.logout(request)
+    messages.info(request, 'You have been logged out.')
+    return redirect('/')
